@@ -44,6 +44,7 @@ import { Route as OwnPropertyRouteImport } from './routes/own-property'
 import { Route as PaPediMachinOuRouteImport } from './routes/pa-pedi-machin-ou'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PastorsRouteImport } from './routes/pastors'
+import { Route as PrincipalsRouteImport } from './routes/principals'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as QualifyRouteImport } from './routes/qualify'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -294,6 +295,11 @@ const PartnersRoute = PartnersRouteImport.update({
 const PastorsRoute = PastorsRouteImport.update({
   id: '/pastors',
   path: '/pastors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrincipalsRoute = PrincipalsRouteImport.update({
+  id: '/principals',
+  path: '/principals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -741,6 +747,7 @@ export interface FileRoutesByFullPath {
   '/pa-pedi-machin-ou': typeof PaPediMachinOuRoute
   '/partners': typeof PartnersRoute
   '/pastors': typeof PastorsRoute
+  '/principals': typeof PrincipalsRoute
   '/privacy': typeof PrivacyRoute
   '/qualify': typeof QualifyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -854,6 +861,7 @@ export interface FileRoutesByTo {
   '/pa-pedi-machin-ou': typeof PaPediMachinOuRoute
   '/partners': typeof PartnersRoute
   '/pastors': typeof PastorsRoute
+  '/principals': typeof PrincipalsRoute
   '/privacy': typeof PrivacyRoute
   '/qualify': typeof QualifyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -971,6 +979,7 @@ export interface FileRoutesById {
   '/pa-pedi-machin-ou': typeof PaPediMachinOuRoute
   '/partners': typeof PartnersRoute
   '/pastors': typeof PastorsRoute
+  '/principals': typeof PrincipalsRoute
   '/privacy': typeof PrivacyRoute
   '/qualify': typeof QualifyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -1086,6 +1095,7 @@ export interface FileRouteTypes {
     | '/pa-pedi-machin-ou'
     | '/partners'
     | '/pastors'
+    | '/principals'
     | '/privacy'
     | '/qualify'
     | '/reset-password'
@@ -1199,6 +1209,7 @@ export interface FileRouteTypes {
     | '/pa-pedi-machin-ou'
     | '/partners'
     | '/pastors'
+    | '/principals'
     | '/privacy'
     | '/qualify'
     | '/reset-password'
@@ -1315,6 +1326,7 @@ export interface FileRouteTypes {
     | '/pa-pedi-machin-ou'
     | '/partners'
     | '/pastors'
+    | '/principals'
     | '/privacy'
     | '/qualify'
     | '/reset-password'
@@ -1432,6 +1444,7 @@ export interface RootRouteChildren {
   PaPediMachinOuRoute: typeof PaPediMachinOuRoute
   PartnersRoute: typeof PartnersRoute
   PastorsRoute: typeof PastorsRoute
+  PrincipalsRoute: typeof PrincipalsRoute
   PrivacyRoute: typeof PrivacyRoute
   QualifyRoute: typeof QualifyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -1730,6 +1743,13 @@ declare module '@tanstack/react-router' {
       path: '/pastors'
       fullPath: '/pastors'
       preLoaderRoute: typeof PastorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/principals': {
+      id: '/principals'
+      path: '/principals'
+      fullPath: '/principals'
+      preLoaderRoute: typeof PrincipalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -2415,6 +2435,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaPediMachinOuRoute: PaPediMachinOuRoute,
   PartnersRoute: PartnersRoute,
   PastorsRoute: PastorsRoute,
+  PrincipalsRoute: PrincipalsRoute,
   PrivacyRoute: PrivacyRoute,
   QualifyRoute: QualifyRoute,
   ResetPasswordRoute: ResetPasswordRoute,

@@ -80,6 +80,10 @@ export function LegalDisclaimerFooter() {
             {lang === "es" ? "Datos actuales" : lang === "ht" ? "Dènye enfòmasyon" : "Latest facts"}
           </Link>
           {" · "}
+          <Link to="/principals" style={{ color: "#a1a1aa", textDecoration: "underline" }}>
+            {lang === "es" ? "Quiénes somos" : lang === "ht" ? "Kiyès nou ye" : "Our principals"}
+          </Link>
+          {" · "}
           <Link to="/contacto" style={{ color: "#a1a1aa", textDecoration: "underline" }}>
             {t.contact}
           </Link>
