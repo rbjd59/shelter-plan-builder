@@ -1,5 +1,9 @@
 # Roadmap — app is notify-only, Lovable owns all sending
 
+## November 29 — priest briefing booklet
+- [x] Build an eight-page DetencionDefensa booklet for Catholic priests in English, Spanish and Haitian Kreyòl: storm-warning cover and scale comparison, Catholic Good Samaritan/works-of-mercy duty page, two concise action pages, then the four due-diligence pages. Kept factual titles such as Pastor Joshe Santiago unchanged; addressed the audience as priests/parish leaders. Delivered letter-size reading PDFs and imposed two-sided 11×17 print PDFs in the Priest Emergency Briefing collection. Used supplied September 2026 TPS figures, NOAA Andrew and FEMA Katrina figures, and 2023 immigrant-population estimates with their scope labeled. Visually inspected all 24 reading pages and 12 imposed sides; fixed cover-bar collisions, a repeated data note, a trust-box/footer collision and a Spanish accent. Final signatures, page counts, imposition, key figures and contact checks passed. No website code changed or publication performed.
+- [ ] Native-speaker review of Spanish/Kreyòl plus Sorrentino Florida Bar advertising review and appropriate diocesan review before distribution — blocked on those reviewers.
+
 - [x] Nov 25: business line corrected to +13053377713; assignment emails go to legal@detenciondefensa.com.
 ## November 19 — approved phone and live-chat SMS fixes
 - [x] Correct company/contact source references to +13053377713 and the saved company client-contact row; preserve historical SMS logs and the case-tracking contact snapshot. Preview first-message SMS accepted by Twilio and logged as live_chat_alert; existing ordering already calls maybeAlertStaff before insert. Add explicit sender/history/tracking/logging error reporting and route-level burst/reply/polling regression coverage. Full suite: 281/281; preview build OK. Remove both verification chats; retain audit logs. No publication.
