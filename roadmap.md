@@ -1,6 +1,7 @@
 # Roadmap — app is notify-only, Lovable owns all sending
 
 ## November 29 — priest briefing booklet
+- [ ] Revise EN/ES/HT editions with owner-approved Good Samaritan cover and Detención y Defensa call to action; retain originals, due diligence and print editions; inspect every page before delivery.
 - [x] Build an eight-page DetencionDefensa booklet for Catholic priests in English, Spanish and Haitian Kreyòl: storm-warning cover and scale comparison, Catholic Good Samaritan/works-of-mercy duty page, two concise action pages, then the four due-diligence pages. Kept factual titles such as Pastor Joshe Santiago unchanged; addressed the audience as priests/parish leaders. Delivered letter-size reading PDFs and imposed two-sided 11×17 print PDFs in the Priest Emergency Briefing collection. Used supplied September 2026 TPS figures, NOAA Andrew and FEMA Katrina figures, and 2023 immigrant-population estimates with their scope labeled. Visually inspected all 24 reading pages and 12 imposed sides; fixed cover-bar collisions, a repeated data note, a trust-box/footer collision and a Spanish accent. Final signatures, page counts, imposition, key figures and contact checks passed. No website code changed or publication performed.
 - [ ] Native-speaker review of Spanish/Kreyòl plus Sorrentino Florida Bar advertising review and appropriate diocesan review before distribution — blocked on those reviewers.
 
