@@ -509,6 +509,75 @@ export type Database = {
         }
         Relationships: []
       }
+      clergy_parish_deliveries: {
+        Row: {
+          city: string
+          created_at: string
+          id: string
+          language: string
+          parish_name: string
+          received_on: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          city?: string
+          created_at?: string
+          id?: string
+          language?: string
+          parish_name: string
+          received_on?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          city?: string
+          created_at?: string
+          id?: string
+          language?: string
+          parish_name?: string
+          received_on?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      clergy_questions: {
+        Row: {
+          created_at: string
+          id: string
+          language: string
+          question: string
+          replied_at: string | null
+          replied_by: string | null
+          reply: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          language?: string
+          question: string
+          replied_at?: string | null
+          replied_by?: string | null
+          reply?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          language?: string
+          question?: string
+          replied_at?: string | null
+          replied_by?: string | null
+          reply?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       client_contacts: {
         Row: {
           client_id: string
@@ -1505,21 +1574,27 @@ export type Database = {
       }
       profiles: {
         Row: {
+          clergy_name: string
           created_at: string
           email: string | null
           id: string
+          parish_affiliation: string
           updated_at: string
         }
         Insert: {
+          clergy_name?: string
           created_at?: string
           email?: string | null
           id: string
+          parish_affiliation?: string
           updated_at?: string
         }
         Update: {
+          clergy_name?: string
           created_at?: string
           email?: string | null
           id?: string
+          parish_affiliation?: string
           updated_at?: string
         }
         Relationships: []

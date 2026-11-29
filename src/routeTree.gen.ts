@@ -23,6 +23,7 @@ import { Route as AttorneyVehicleReviewRouteImport } from './routes/attorney-veh
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as BusinessIntakeRouteImport } from './routes/business-intake'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ClergyRouteImport } from './routes/clergy'
 import { Route as ComingSoonRouteImport } from './routes/coming-soon'
 import { Route as CompanyBoardRouteImport } from './routes/company-board'
 import { Route as ConfigurarRouteImport } from './routes/configurar'
@@ -190,6 +191,11 @@ const BusinessIntakeRoute = BusinessIntakeRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClergyRoute = ClergyRouteImport.update({
+  id: '/clergy',
+  path: '/clergy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComingSoonRoute = ComingSoonRouteImport.update({
@@ -726,6 +732,7 @@ export interface FileRoutesByFullPath {
   '/business': typeof BusinessRoute
   '/business-intake': typeof BusinessIntakeRoute
   '/checkout': typeof CheckoutRoute
+  '/clergy': typeof ClergyRoute
   '/coming-soon': typeof ComingSoonRoute
   '/company-board': typeof CompanyBoardRoute
   '/configurar': typeof ConfigurarRoute
@@ -840,6 +847,7 @@ export interface FileRoutesByTo {
   '/business': typeof BusinessRoute
   '/business-intake': typeof BusinessIntakeRoute
   '/checkout': typeof CheckoutRoute
+  '/clergy': typeof ClergyRoute
   '/coming-soon': typeof ComingSoonRoute
   '/company-board': typeof CompanyBoardRoute
   '/configurar': typeof ConfigurarRoute
@@ -958,6 +966,7 @@ export interface FileRoutesById {
   '/business': typeof BusinessRoute
   '/business-intake': typeof BusinessIntakeRoute
   '/checkout': typeof CheckoutRoute
+  '/clergy': typeof ClergyRoute
   '/coming-soon': typeof ComingSoonRoute
   '/company-board': typeof CompanyBoardRoute
   '/configurar': typeof ConfigurarRoute
@@ -1074,6 +1083,7 @@ export interface FileRouteTypes {
     | '/business'
     | '/business-intake'
     | '/checkout'
+    | '/clergy'
     | '/coming-soon'
     | '/company-board'
     | '/configurar'
@@ -1188,6 +1198,7 @@ export interface FileRouteTypes {
     | '/business'
     | '/business-intake'
     | '/checkout'
+    | '/clergy'
     | '/coming-soon'
     | '/company-board'
     | '/configurar'
@@ -1305,6 +1316,7 @@ export interface FileRouteTypes {
     | '/business'
     | '/business-intake'
     | '/checkout'
+    | '/clergy'
     | '/coming-soon'
     | '/company-board'
     | '/configurar'
@@ -1423,6 +1435,7 @@ export interface RootRouteChildren {
   BusinessRoute: typeof BusinessRoute
   BusinessIntakeRoute: typeof BusinessIntakeRoute
   CheckoutRoute: typeof CheckoutRoute
+  ClergyRoute: typeof ClergyRoute
   ComingSoonRoute: typeof ComingSoonRoute
   CompanyBoardRoute: typeof CompanyBoardRoute
   ConfigurarRoute: typeof ConfigurarRoute
@@ -1596,6 +1609,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clergy': {
+      id: '/clergy'
+      path: '/clergy'
+      fullPath: '/clergy'
+      preLoaderRoute: typeof ClergyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/coming-soon': {
@@ -2414,6 +2434,7 @@ const rootRouteChildren: RootRouteChildren = {
   BusinessRoute: BusinessRoute,
   BusinessIntakeRoute: BusinessIntakeRoute,
   CheckoutRoute: CheckoutRoute,
+  ClergyRoute: ClergyRoute,
   ComingSoonRoute: ComingSoonRoute,
   CompanyBoardRoute: CompanyBoardRoute,
   ConfigurarRoute: ConfigurarRoute,

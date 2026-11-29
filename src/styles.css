@@ -3679,3 +3679,114 @@ body:has(.home-redesign)::before, body:has(.home-redesign)::after { display: non
   .vehicle-legal { padding: 34px 20px; }
 }
 
+/* Clergy portal: scoped publishing/workspace palette; other pages remain unchanged. */
+.clergy-portal {
+  --clergy-paper: oklch(0.99 0.003 95);
+  --clergy-ink: oklch(0.25 0.035 255);
+  --clergy-muted: oklch(0.49 0.02 255);
+  --clergy-rust: oklch(0.49 0.12 39);
+  --clergy-gold: oklch(0.81 0.105 85);
+  --clergy-soft: oklch(0.96 0.009 95);
+  --clergy-border: oklch(0.88 0.01 95);
+  --clergy-success: oklch(0.43 0.07 155);
+  --background: var(--clergy-paper); --foreground: var(--clergy-ink);
+  --primary: var(--clergy-rust); --primary-foreground: var(--clergy-paper);
+  --accent: var(--clergy-soft); --accent-foreground: var(--clergy-ink);
+  --input: var(--clergy-border); --ring: var(--clergy-rust);
+  background: var(--background); color: var(--foreground); min-height: 100vh;
+  font-family: 'Public Sans', sans-serif; font-size: 15px; line-height: 1.6;
+}
+.clergy-portal * { min-width: 0; letter-spacing: 0; }
+.clergy-container { width: min(1120px, calc(100% - 48px)); margin: auto; }
+.clergy-portal :is(h1,h2,h3) { font-family: 'Source Serif 4', Georgia, serif; line-height: 1.25; }
+.clergy-portal h1 { font-size: 38px; max-width: 760px; margin-top: 12px; }
+.clergy-portal h2 { font-size: 25px; }
+.clergy-portal h3 { font-size: 20px; }
+.clergy-header { border-top: 4px solid var(--clergy-rust); border-bottom: 1px solid var(--clergy-border); background: var(--clergy-paper); }
+.clergy-header-inner { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.clergy-brand { color: var(--clergy-ink); font: 700 24px 'Source Serif 4', Georgia, serif; text-decoration: none; }
+.clergy-brand span { color: var(--clergy-rust); margin-left: 4px; }
+.clergy-brand small { display: block; font: 11px 'Public Sans', sans-serif; margin-top: 5px; color: var(--clergy-muted); }
+.clergy-title { padding: 42px 0 34px; }
+.clergy-eyebrow { font-size: 13px; font-weight: 600; color: var(--clergy-rust); }
+.clergy-muted { color: var(--clergy-muted); }
+.clergy-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.clergy-portal button, .clergy-portal a.inline-flex { height: auto; min-height: 42px; white-space: normal; padding: 9px 15px; }
+.clergy-portal button { background: var(--clergy-rust); color: var(--clergy-paper); border: 1px solid transparent; }
+.clergy-portal :is(button,a).border { background: var(--clergy-paper); border: 1px solid var(--clergy-border); color: var(--clergy-ink); }
+.clergy-portal :is(button,a)[class*="hover:bg-accent"] { background: transparent; color: var(--clergy-ink); }
+.clergy-portal :is(button,a)[class*="underline-offset"] { background: transparent; color: var(--clergy-rust); }
+.clergy-portal :is(button,a):hover { opacity: .88; }
+.clergy-portal button:disabled { opacity: .5; }
+.clergy-portal :is(button,a,input,select,textarea):focus-visible { outline: 2px solid var(--clergy-rust); outline-offset: 3px; }
+.clergy-portal button.h-9.w-9 { padding: 9px; width: 42px; flex: none; }
+.clergy-library { padding-bottom: 34px; border-bottom: 1px solid var(--clergy-border); }
+.clergy-library-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.clergy-library-heading h2 { display: flex; align-items: center; gap: 10px; }
+.clergy-library-heading p { margin-top: 6px; }
+.clergy-edition { background: var(--clergy-gold); color: var(--clergy-ink); padding: 4px 12px; font-weight: 600; }
+.clergy-booklets { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
+.clergy-booklet { display: grid; grid-template-columns: 110px minmax(0,1fr); align-items: start; gap: 16px; padding: 20px; border: 1px solid var(--clergy-border); border-radius: 6px; background: var(--clergy-soft); }
+.clergy-booklet img { width: 110px; height: auto; aspect-ratio: 8.5 / 11; object-fit: contain; }
+.clergy-booklet-details { display: grid; gap: 8px; }
+.clergy-booklet-details p { font-size: 12px; }
+.clergy-booklet-details a { font-size: 12px; text-decoration: none; background: var(--clergy-rust); color: var(--clergy-paper); }
+.clergy-review { margin-top: 18px; font-size: 12px; color: var(--clergy-muted); }
+.clergy-account { padding: 34px 0; max-width: 700px; }
+.clergy-account > p { margin: 12px 0; }
+.clergy-form { display: grid; gap: 16px; }
+.clergy-form label, .clergy-filters label { font-size: 13px; font-weight: 600; display: grid; gap: 6px; }
+.clergy-portal :is(input,select,textarea) { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--clergy-border); border-radius: 4px; background: var(--clergy-paper); color: var(--clergy-ink); font: 15px 'Public Sans',sans-serif; min-height: 44px; }
+.clergy-portal textarea { resize: vertical; }
+.clergy-workspace { padding-top: 32px; }
+.clergy-workspace-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.clergy-email { overflow-wrap: anywhere; }
+.clergy-privacy { font-size: 12px; margin-top: 12px; }
+.clergy-profile { padding: 20px 0; border-bottom: 1px solid var(--clergy-border); }
+.clergy-profile summary { cursor: pointer; font-weight: 600; }
+.clergy-profile .clergy-form { padding-top: 18px; border-bottom: 0; padding-bottom: 0; }
+.clergy-scope { margin-top: 18px; }
+.clergy-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 22px 0 16px; border-bottom: 1px solid var(--clergy-border); }
+.clergy-tabs button[aria-selected=true] { background: var(--clergy-rust); color: var(--clergy-paper); }
+.clergy-tabs button[aria-selected=false] { background: transparent; color: var(--clergy-ink); }
+.clergy-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 24px 0; gap: 24px; }
+.clergy-stats div { display: flex; flex-direction: column; }
+.clergy-stats strong { font: 700 32px 'Source Serif 4',Georgia,serif; color: var(--clergy-rust); }
+.clergy-stats span { font-size: 13px; color: var(--clergy-muted); }
+.clergy-delivery-form { grid-template-columns: repeat(2,minmax(0,1fr)); padding-bottom: 24px; border-bottom: 1px solid var(--clergy-border); }
+.clergy-delivery-form .clergy-actions { grid-column: 1 / -1; }
+.clergy-filters { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; padding: 24px 0 16px; }
+.clergy-record { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--clergy-border); }
+.clergy-record > div:first-child { flex: 1; overflow-wrap: anywhere; }
+.clergy-record p { font-size: 13px; }
+.clergy-status { padding: 4px 10px; font-size: 12px; font-weight: 600; background: var(--clergy-soft); color: var(--clergy-muted); border-radius: 4px; }
+.clergy-status-sent { color: var(--clergy-ink); background: var(--clergy-gold); }
+.clergy-status-received { color: var(--clergy-success); background: var(--clergy-soft); }
+.clergy-empty { padding: 30px 0; color: var(--clergy-muted); }
+.clergy-question-form { margin-top: 24px; max-width: 760px; }
+.clergy-question-form button, .clergy-question form button { justify-self: start; }
+.clergy-question-form > p { font-size: 12px; }
+.clergy-question { padding: 24px 0; border-bottom: 1px solid var(--clergy-border); }
+.clergy-question-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--clergy-muted); font-size: 12px; }
+.clergy-message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 12px; }
+.clergy-reply { margin: 16px 0; border-left: 3px solid var(--clergy-rust); padding-left: 16px; }
+.clergy-question .clergy-form { margin-top: 18px; }
+.clergy-error { color: var(--clergy-rust); margin-top: 12px; }
+.clergy-workspace > [role=status] { margin-top: 16px; }
+.clergy-bottom-nav { display: flex; flex-wrap: wrap; gap: 12px; padding: 30px 0; }
+@media (max-width: 1000px) { .clergy-booklet { grid-template-columns: 1fr; } .clergy-booklet img { width: 130px; } }
+@media (max-width: 600px) {
+  .clergy-container { width: calc(100% - 32px); }
+  .clergy-header-inner { flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 0; }
+  .clergy-title { padding-top: 28px; }
+  .clergy-portal h1 { font-size: 29px; }
+  .clergy-booklets { grid-template-columns: 1fr; gap: 14px; }
+  .clergy-booklet { grid-template-columns: 100px minmax(0,1fr); padding: 16px; }
+  .clergy-booklet img { width: 100px; }
+  .clergy-workspace-top { align-items: flex-start; flex-wrap: wrap; }
+  .clergy-delivery-form, .clergy-filters { grid-template-columns: 1fr; }
+  .clergy-record { flex-wrap: wrap; }
+  .clergy-record > div:first-child { flex-basis: 100%; }
+  .clergy-stats { gap: 12px; }
+}
+
