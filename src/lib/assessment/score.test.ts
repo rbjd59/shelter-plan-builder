@@ -30,6 +30,11 @@ describe("assessment rules", () => {
   it("habeas: no final order in Florida pre-qualifies", () => { expect(score({ court: "no", state: "florida", crime: "no", now: "tps_ended" }).habeas).toBe("prequalified"); });
   it("habeas: Texas (5th Circuit) needs attorney review", () => { expect(score({ court: "no", state: "texas", crime: "no" }).habeas).toBe("review"); });
   it("missed court counts as final order", () => { expect(score({ now: "missed" }).habeas).toBe("not_eligible"); });
+  it("Haitian TPS marked still good no longer counts as active papers", () => {
+    const r = score({ country: "haiti", papers: ["tps"], now: "active" });
+    expect(r.stayReasons.some((x) => x.startsWith("Your papers are still good"))).toBe(false);
+    expect(r.stayReasons.some((x) => x.includes("Do not count on TPS"))).toBe(true);
+  });
   it("deported twice is 20-year wait", () => { expect(score({ removed: "twice" }).reentryBar).toBe("20yr"); });
   it("under 6 months without papers: no wait", () => { expect(score({ now: "parole_ended", ended: "lt180" }).reentryBar).toBe("none"); });
 });

@@ -76,6 +76,10 @@ export function LegalDisclaimerFooter() {
             {t.legalNotices}
           </Link>
           {" · "}
+          <Link to="/facts" style={{ color: "#a1a1aa", textDecoration: "underline" }}>
+            {lang === "es" ? "Datos actuales" : lang === "ht" ? "Dènye enfòmasyon" : "Latest facts"}
+          </Link>
+          {" · "}
           <Link to="/contacto" style={{ color: "#a1a1aa", textDecoration: "underline" }}>
             {t.contact}
           </Link>

@@ -171,3 +171,5 @@
 - [ ] Show questionnaire results and family-form drafts on the attorney/company boards and send the 24-hour report email.
 - [ ] Customer login/password creation and instant app provisioning remain to be connected to the existing authenticated intake; do not collect or store plaintext passwords in the public assessment.
 - [ ] Remove one test entry ("Test Person") from saved questionnaires.
+
+- [x] 2026-11-29: Added /facts page (TPS, ICE funding, work permits reports), TPS-terminated rule in questionnaire, illustrative priest photos on /pastors.

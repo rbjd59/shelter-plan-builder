@@ -10,6 +10,8 @@ import {
   type StationKey,
 } from "@/lib/pastors-content";
 import { FIRM } from "@/lib/firm-info";
+import priestFamily from "@/assets/priest-family.jpg";
+import priestCongregation from "@/assets/priest-congregation.jpg";
 
 export const Route = createFileRoute("/pastors")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -164,6 +166,17 @@ function PastorsPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Illustrative clergy photos */}
+      <section className="max-w-6xl mx-auto px-6 pt-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <img src={priestFamily} alt="" loading="lazy" width={1024} height={768} className="w-full h-auto rounded-2xl object-cover" />
+          <img src={priestCongregation} alt="" loading="lazy" width={1024} height={768} className="w-full h-auto rounded-2xl object-cover" />
+        </div>
+        <p className="mt-3 text-xs text-white/50">
+          {lang === "es" ? "Fotos ilustrativas. No son clientes reales." : lang === "ht" ? "Foto pou montre egzanp sèlman. Se pa vrè kliyan." : "Illustrative photos. Not actual clients."}
+        </p>
       </section>
 
       {/* Pastor's word */}

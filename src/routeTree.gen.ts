@@ -32,6 +32,7 @@ import { Route as DealersRouteImport } from './routes/dealers'
 import { Route as DeleteMyDataRouteImport } from './routes/delete-my-data'
 import { Route as DontLoseYourCarRouteImport } from './routes/dont-lose-your-car'
 import { Route as DownloadRouteImport } from './routes/download'
+import { Route as FactsRouteImport } from './routes/facts'
 import { Route as FamilyFormsRouteImport } from './routes/family-forms'
 import { Route as FirmarRouteImport } from './routes/firmar'
 import { Route as GetAppRouteImport } from './routes/get-app'
@@ -233,6 +234,11 @@ const DontLoseYourCarRoute = DontLoseYourCarRouteImport.update({
 const DownloadRoute = DownloadRouteImport.update({
   id: '/download',
   path: '/download',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactsRoute = FactsRouteImport.update({
+  id: '/facts',
+  path: '/facts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FamilyFormsRoute = FamilyFormsRouteImport.update({
@@ -723,6 +729,7 @@ export interface FileRoutesByFullPath {
   '/delete-my-data': typeof DeleteMyDataRoute
   '/dont-lose-your-car': typeof DontLoseYourCarRoute
   '/download': typeof DownloadRoute
+  '/facts': typeof FactsRoute
   '/family-forms': typeof FamilyFormsRoute
   '/firmar': typeof FirmarRoute
   '/get-app': typeof GetAppRoute
@@ -835,6 +842,7 @@ export interface FileRoutesByTo {
   '/delete-my-data': typeof DeleteMyDataRoute
   '/dont-lose-your-car': typeof DontLoseYourCarRoute
   '/download': typeof DownloadRoute
+  '/facts': typeof FactsRoute
   '/family-forms': typeof FamilyFormsRoute
   '/firmar': typeof FirmarRoute
   '/get-app': typeof GetAppRoute
@@ -951,6 +959,7 @@ export interface FileRoutesById {
   '/delete-my-data': typeof DeleteMyDataRoute
   '/dont-lose-your-car': typeof DontLoseYourCarRoute
   '/download': typeof DownloadRoute
+  '/facts': typeof FactsRoute
   '/family-forms': typeof FamilyFormsRoute
   '/firmar': typeof FirmarRoute
   '/get-app': typeof GetAppRoute
@@ -1065,6 +1074,7 @@ export interface FileRouteTypes {
     | '/delete-my-data'
     | '/dont-lose-your-car'
     | '/download'
+    | '/facts'
     | '/family-forms'
     | '/firmar'
     | '/get-app'
@@ -1177,6 +1187,7 @@ export interface FileRouteTypes {
     | '/delete-my-data'
     | '/dont-lose-your-car'
     | '/download'
+    | '/facts'
     | '/family-forms'
     | '/firmar'
     | '/get-app'
@@ -1292,6 +1303,7 @@ export interface FileRouteTypes {
     | '/delete-my-data'
     | '/dont-lose-your-car'
     | '/download'
+    | '/facts'
     | '/family-forms'
     | '/firmar'
     | '/get-app'
@@ -1408,6 +1420,7 @@ export interface RootRouteChildren {
   DeleteMyDataRoute: typeof DeleteMyDataRoute
   DontLoseYourCarRoute: typeof DontLoseYourCarRoute
   DownloadRoute: typeof DownloadRoute
+  FactsRoute: typeof FactsRoute
   FamilyFormsRoute: typeof FamilyFormsRoute
   FirmarRoute: typeof FirmarRoute
   GetAppRoute: typeof GetAppRoute
@@ -1633,6 +1646,13 @@ declare module '@tanstack/react-router' {
       path: '/download'
       fullPath: '/download'
       preLoaderRoute: typeof DownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/facts': {
+      id: '/facts'
+      path: '/facts'
+      fullPath: '/facts'
+      preLoaderRoute: typeof FactsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/family-forms': {
@@ -2383,6 +2403,7 @@ const rootRouteChildren: RootRouteChildren = {
   DeleteMyDataRoute: DeleteMyDataRoute,
   DontLoseYourCarRoute: DontLoseYourCarRoute,
   DownloadRoute: DownloadRoute,
+  FactsRoute: FactsRoute,
   FamilyFormsRoute: FamilyFormsRoute,
   FirmarRoute: FirmarRoute,
   GetAppRoute: GetAppRoute,

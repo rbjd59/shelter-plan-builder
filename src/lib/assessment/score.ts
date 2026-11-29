@@ -30,6 +30,7 @@ const num = (a: Answers, k: string) => {
 };
 
 export const TPS_STILL_ACTIVE = new Set(["el_salvador"]);
+export const TPS_TERMINATED = new Set(["haiti", "venezuela", "honduras"]);
 export const ANTI_BOND_STATES = new Set(["texas", "louisiana", "mississippi", "arkansas", "iowa", "minnesota", "missouri", "nebraska", "north_dakota", "south_dakota"]);
 
 const BAR_RANK = { none: 0, unknown: 0, "3yr": 1, "5yr": 2, "10yr": 3, "20yr": 4, permanent: 5 } as const;
@@ -40,11 +41,15 @@ export function score(a: Answers): Results {
   const uscClose = has(a, "family", "usc_spouse") || has(a, "family", "usc_child21") || has(a, "family", "usc_parent");
   const anyQualRel = uscClose || has(a, "family", "usc_child") || has(a, "family", "lpr_spouse_parent");
   const special = ["crime_victim", "abuse", "minor", "trafficking"].some((v) => has(a, "special", v));
-  const statusActive = a.now === "active" || (has(a, "papers", "tps") && TPS_STILL_ACTIVE.has(String(a.country)) && a.now !== "tps_ended");
+  // Nov 2026 facts (AIC TPS overview Sep 2026): TPS terminated for Haiti, Venezuela and Honduras;
+  // Mullin v. Doe (June 25, 2026) bars most court challenges, so a TPS card from these countries does not protect.
+  const tpsTerminated = has(a, "papers", "tps") && TPS_TERMINATED.has(String(a.country));
+  const statusActive = !tpsTerminated && (a.now === "active" || (has(a, "papers", "tps") && TPS_STILL_ACTIVE.has(String(a.country)) && a.now !== "tps_ended"));
 
   // ---- Can I stay ----
   let p = 2; const sr: string[] = [];
   if (statusActive) { p += 10; sr.push("Your papers are still good right now. That can change, so watch the end date."); }
+  if (tpsTerminated) sr.push("TPS for your country was ended. Since June 2026 courts usually cannot block that, and work permits are no longer extended automatically. Do not count on TPS to protect you.");
   if (has(a, "papers", "tps") && !statusActive) sr.push("TPS has ended for most countries (Haiti, Venezuela, Honduras, Nicaragua and others). It does not give you a green card by itself.");
   if (a.country === "cuba" && lawfulEntry && a.years !== "lt1") { p += 40; sr.push("Cubans who came in legally or with parole and lived here 1 year may get a green card (Cuban Adjustment Act)."); }
   if (lawfulEntry && uscClose) { p += 35; sr.push("You came in legally or with parole and have a close U.S. citizen family member (spouse, parent or child 21+). You may be able to get a green card here."); }
@@ -91,6 +96,7 @@ export function score(a: Answers): Results {
     else hr.push("No final deportation order, so a federal judge may order your release or a bond hearing. We will prepare your habeas corpus now, so it is ready if ICE picks you up.");
     if (antiBond) { if (habeas === "prequalified") habeas = "review"; hr.push("Your state's federal appeals court (5th or 8th Circuit) says people who crossed without papers can be held with no bond. Chances are lower here."); }
     else hr.push("Federal courts in your area (9 of 11 appeals courts, including Florida) have ruled that people arrested inside the U.S. can get a bond hearing. The Supreme Court will decide this in 2027.");
+    if (tpsTerminated && a.now !== "tps_ended") hr.push("Your country's TPS was ended, so ICE may treat you as having no papers. We will prepare your habeas corpus now.");
     if (a.now === "tps_ended" || a.now === "parole_ended") hr.push("Your TPS or parole ended, so ICE treats you as having no papers. That is when habeas is needed.");
     hr.push("ICE often moves people to Texas or Louisiana. Where you are held decides which court rules apply, so we file fast.");
   }
