@@ -38,7 +38,7 @@ A free, pro bono pre-detention defense plan for immigrant working families in th
 ## 6. Important legal disclaimers — must appear in ad or landing page
 - **NOT A LAW FIRM**
 - **NO LEGAL ADVICE**
-- DetencionDefensa.com, Inc. is the technology developer and website operator only.
+- DETENCIONDEFENSACOM, INC., a Delaware corporation, is the technology developer and website operator only.
 - All legal services are provided by Sorrentino Law Firm, PLLC under license.
 - Rosario Kyle Sorrentino, Esq., FL Bar No. 1049132
 - 1110 Brickell Avenue, Suite 430, Miami, FL 33131-3152

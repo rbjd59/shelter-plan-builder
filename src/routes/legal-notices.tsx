@@ -95,7 +95,7 @@ const COPY: Record<"en" | "es" | "ht", { title: string; updated: string; section
       {
         h: "10. Questions and complaints",
         p: [
-          `Legal questions: ${FIRM.legalName}, ${FIRM.address}, ${FIRM.phone}. Website or app questions: ${COMPANY.legalName} at info@detenciondefensa.com.`,
+          `Legal questions: ${FIRM.legalName}, ${FIRM.address}, ${COMPANY.phoneDisplay}. Website or app questions: ${COMPANY.legalName}, ${COMPANY.address}, info@detenciondefensa.com.`,
         ],
       },
     ],
@@ -167,7 +167,7 @@ const COPY: Record<"en" | "es" | "ht", { title: string; updated: string; section
       {
         h: "10. Preguntas y quejas",
         p: [
-          `Preguntas legales: ${FIRM.legalName}, ${FIRM.address}, ${FIRM.phone}. Preguntas sobre el sitio o la aplicación: ${COMPANY.legalName}, info@detenciondefensa.com.`,
+          `Preguntas legales: ${FIRM.legalName}, ${FIRM.address}, ${COMPANY.phoneDisplay}. Preguntas sobre el sitio o la aplicación: ${COMPANY.legalName}, ${COMPANY.address}, info@detenciondefensa.com.`,
         ],
       },
     ],
@@ -179,7 +179,7 @@ const COPY: Record<"en" | "es" | "ht", { title: string; updated: string; section
       {
         h: "1. De antite separe",
         p: [
-          `${COMPANY.legalName} (yon konpayi Delaware) posede sit sa a, mak la, ak aplikasyon an. Se yon konpayi teknoloji. Li SE PA yon kabinè avoka, li pa pratike lalwa, epi li pa bay konsèy legal.`,
+          `${COMPANY.legalName} (yon kòporasyon Delaware) posede sit sa a, mak la, ak aplikasyon an. Se yon konpayi teknoloji. Li SE PA yon kabinè avoka, li pa pratike lalwa, epi li pa bay konsèy legal.`,
           `${FIRM.legalName} se yon kabinè avoka Florid separe. Tout sèvis legal, konsèy legal, ak relasyon avoka-kliyan se kabinè a sèl ki bay yo. Avoka responsab pou kontni: ${FIRM.attorney} (${FIRM.flBarNumber}), ${FIRM.address}.`,
         ],
       },
@@ -239,7 +239,7 @@ const COPY: Record<"en" | "es" | "ht", { title: string; updated: string; section
       {
         h: "10. Kesyon ak plent",
         p: [
-          `Kesyon legal: ${FIRM.legalName}, ${FIRM.address}, ${FIRM.phone}. Kesyon sou sit la oswa aplikasyon an: ${COMPANY.legalName}, info@detenciondefensa.com.`,
+          `Kesyon legal: ${FIRM.legalName}, ${FIRM.address}, ${COMPANY.phoneDisplay}. Kesyon sou sit la oswa aplikasyon an: ${COMPANY.legalName}, ${COMPANY.address}, info@detenciondefensa.com.`,
         ],
       },
     ],

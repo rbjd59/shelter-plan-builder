@@ -9,7 +9,7 @@ import {
   resolveStation,
   type StationKey,
 } from "@/lib/pastors-content";
-import { FIRM } from "@/lib/firm-info";
+import { FIRM, COMPANY } from "@/lib/firm-info";
 import priestFamily from "@/assets/priest-family.jpg";
 import priestCongregation from "@/assets/priest-congregation.jpg";
 
@@ -275,7 +275,7 @@ function PastorsPage() {
             </p>
             <p>Bona fide office: {FIRM.address}.</p>
             <p>
-              <a href={`tel:${FIRM.phone.replace(/[^+\d]/g, "")}`} className="underline">{FIRM.phone}</a>
+              <a href={`tel:${COMPANY.phoneTel}`} className="underline">{COMPANY.phoneDisplay}</a>
             </p>
             <p className="mt-3">{r.adDisclaimer}</p>
             <p className="mt-3 text-white/60">No outcome is guaranteed; past results do not predict future results.</p>

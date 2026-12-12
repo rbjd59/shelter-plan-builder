@@ -30,3 +30,6 @@
 # Clergy portal
 - Keep clergy booklet downloads public and versioned; parish delivery records are owner-private with staff read access, and questions allow owner reads plus authenticated staff replies through RLS.
 - Store clergy names and parish affiliations in existing owner-private profiles; keep portal sign-in inline so readers remain on the booklet page.
+
+# Compliance text
+- Trade-name, payment-flow and no-license statements live in `src/lib/operating-disclosure.ts`, company address/phone in `COMPANY` (`src/lib/firm-info.ts`); pages render these constants so every page states the same thing.

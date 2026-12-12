@@ -238,7 +238,7 @@ export async function servicePacket(
               "Document-preparation services must be separately described and priced at reasonable value. No fee is earned merely for referring a client.",
               "Owner proposes $2,500 for $100,000-$500,000 and $5,000 above $500,000 through $1,000,000; these are NOT approved or payable terms.",
               "Closing-contingent referral charges, escrow deductions, liens and letters of protection are not created here. Attorney must review RESPA Section 8, state licensing, disclosures and any permissible compensation agreement.",
-              "For business brokerage, the proposed 10% commission requires a separate reviewed agreement and any required broker license.",
+              "Business brokerage is provided only through an independent licensed partner under a separate reviewed agreement. The Company holds no broker license and charges no commission.",
               "Recipient legal name/license: __________________",
               "Services and lawful compensation approved by counsel: __________________",
               "Client consent: __________________ Recipient acceptance: __________________",

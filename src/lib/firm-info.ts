@@ -36,6 +36,10 @@ export const FIRM = {
 export const COMPANY = {
   legalName: "DETENCIONDEFENSACOM, INC.",
   state: "Delaware corporation",
+  /** The one public address and phone used across every site. */
+  address: "390 NE 191st St, Ste 58999, Miami, FL 33179",
+  phoneDisplay: "(305) 337-7713",
+  phoneTel: "+13053377713",
   domain: "detenciondefensa.com",
 } as const;
 

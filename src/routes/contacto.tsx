@@ -184,7 +184,7 @@ function ContactPage() {
 
         <p style={{ marginTop: 24, fontSize: 12, lineHeight: 1.6, color: "#8d8a80" }}>{t.disclaimer}</p>
         <p style={{ marginTop: 10, fontSize: 12, lineHeight: 1.6, color: "#8d8a80" }}>
-          {COMPANY.legalName} — {FIRM.legalName}, {FIRM.address}.
+          {COMPANY.legalName}, {COMPANY.address}, {COMPANY.phoneDisplay} — {FIRM.legalName}, {FIRM.address}.
         </p>
       </div>
     </main>

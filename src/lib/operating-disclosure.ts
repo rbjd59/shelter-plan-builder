@@ -2,9 +2,9 @@
 export type DiscLang = "en" | "es" | "ht";
 
 export const OPERATING_NOTICE: Record<DiscLang, string> = {
-  en: "DetencionDefensa is a software-as-a-service (SaaS) platform owned by DETENCIONDEFENSACOM, INC., a Delaware technology company, and licensed to Sorrentino Law Firm, PLLC. The Firm pays the Company a flat monthly license fee, plus a fixed per-package fee for each property-information package the Company assembles (third-party valuations, broker price opinions, rent, mortgage and sale data that the Company purchases from outside providers). These fees are for technology and data services. They are not a share of any legal fee and do not depend on the outcome of any matter. DETENCIONDEFENSACOM, INC. is not a law firm and gives no legal advice. Sorrentino Law Firm, PLLC has sole control of, and sole responsibility for, all legal services, legal advice, legal content, and attorney-client relationships.",
-  es: "DetencionDefensa es una plataforma de software como servicio (SaaS), propiedad de DETENCIONDEFENSACOM, INC., una empresa de tecnología de Delaware, y licenciada a Sorrentino Law Firm, PLLC. La Firma paga a la Empresa una tarifa mensual fija de licencia, más una tarifa fija por cada paquete de información sobre propiedades que la Empresa reúne (valoraciones de terceros, opiniones de precio de corredores y datos de alquiler, hipoteca y venta que la Empresa compra a proveedores externos). Estas tarifas son por servicios de tecnología y datos. No son una participación en ningún honorario legal y no dependen del resultado de ningún asunto. DETENCIONDEFENSACOM, INC. no es una firma de abogados y no brinda asesoramiento legal. Sorrentino Law Firm, PLLC tiene el control exclusivo y la responsabilidad exclusiva de todos los servicios legales, el asesoramiento legal, el contenido legal y las relaciones abogado-cliente.",
-  ht: "DetencionDefensa se yon platfòm lojisyèl kòm sèvis (SaaS) ki pou DETENCIONDEFENSACOM, INC., yon konpayi teknoloji Delaware, epi ki bay Sorrentino Law Firm, PLLC yon lisans pou sèvi avè l. Kabinè a peye Konpayi an yon frè lisans fiks chak mwa, plis yon frè fiks pou chak pakè enfòmasyon sou pwopriyete Konpayi an rasanble (evalyasyon twazyèm pati, opinyon koutye sou pri, ak done sou lwaye, ipotèk ak vant Konpayi an achte nan men founisè deyò). Frè sa yo se pou sèvis teknoloji ak done. Yo pa yon pati nan okenn frè legal epi yo pa depann de rezilta okenn dosye. DETENCIONDEFENSACOM, INC. pa yon kabinè avoka epi li pa bay konsèy legal. Sorrentino Law Firm, PLLC gen kontwòl total ak responsablite total pou tout sèvis legal, konsèy legal, kontni legal ak relasyon avoka-kliyan.",
+  en: "DetencionDefensa is a software-as-a-service (SaaS) platform owned by DETENCIONDEFENSACOM, INC., a Delaware corporation, and licensed to Sorrentino Law Firm, PLLC. The Firm pays the Company a flat monthly license fee, plus a fixed per-package fee for each property-information package the Company assembles (third-party valuations, broker price opinions, rent, mortgage and sale data that the Company purchases from outside providers). These fees are for technology and data services. They are not a share of any legal fee and do not depend on the outcome of any matter. DETENCIONDEFENSACOM, INC. is not a law firm and gives no legal advice. Sorrentino Law Firm, PLLC has sole control of, and sole responsibility for, all legal services, legal advice, legal content, and attorney-client relationships.",
+  es: "DetencionDefensa es una plataforma de software como servicio (SaaS), propiedad de DETENCIONDEFENSACOM, INC., una corporación de Delaware, y licenciada a Sorrentino Law Firm, PLLC. La Firma paga a la Empresa una tarifa mensual fija de licencia, más una tarifa fija por cada paquete de información sobre propiedades que la Empresa reúne (valoraciones de terceros, opiniones de precio de corredores y datos de alquiler, hipoteca y venta que la Empresa compra a proveedores externos). Estas tarifas son por servicios de tecnología y datos. No son una participación en ningún honorario legal y no dependen del resultado de ningún asunto. DETENCIONDEFENSACOM, INC. no es una firma de abogados y no brinda asesoramiento legal. Sorrentino Law Firm, PLLC tiene el control exclusivo y la responsabilidad exclusiva de todos los servicios legales, el asesoramiento legal, el contenido legal y las relaciones abogado-cliente.",
+  ht: "DetencionDefensa se yon platfòm lojisyèl kòm sèvis (SaaS) ki pou DETENCIONDEFENSACOM, INC., yon kòporasyon Delaware, epi ki bay Sorrentino Law Firm, PLLC yon lisans pou sèvi avè l. Kabinè a peye Konpayi an yon frè lisans fiks chak mwa, plis yon frè fiks pou chak pakè enfòmasyon sou pwopriyete Konpayi an rasanble (evalyasyon twazyèm pati, opinyon koutye sou pri, ak done sou lwaye, ipotèk ak vant Konpayi an achte nan men founisè deyò). Frè sa yo se pou sèvis teknoloji ak done. Yo pa yon pati nan okenn frè legal epi yo pa depann de rezilta okenn dosye. DETENCIONDEFENSACOM, INC. pa yon kabinè avoka epi li pa bay konsèy legal. Sorrentino Law Firm, PLLC gen kontwòl total ak responsablite total pou tout sèvis legal, konsèy legal, kontni legal ak relasyon avoka-kliyan.",
 };
 
 export const PRIVILEGE_NOTICE: Record<DiscLang, string> = {
@@ -37,4 +37,25 @@ export const PRIVILEGE_HEADING: Record<DiscLang, string> = {
   en: "Confidentiality and attorney-client privilege",
   es: "Confidencialidad y privilegio abogado-cliente",
   ht: "Konfidansyalite ak privilèj avoka-kliyan",
+};
+
+/** Trade-name statement shown wherever the DetencionDefensa.com brand is named. */
+export const TRADE_NAME_NOTICE: Record<DiscLang, string> = {
+  en: "DetencionDefensa.com is a trade name of DETENCIONDEFENSACOM, INC.",
+  es: "DetencionDefensa.com es un nombre comercial de DETENCIONDEFENSACOM, INC.",
+  ht: "DetencionDefensa.com se yon non komèsyal DETENCIONDEFENSACOM, INC.",
+};
+
+/** One payment flow for every page: family -> Firm IOLTA -> Company package fee. */
+export const PAYMENT_FLOW_NOTICE: Record<DiscLang, string> = {
+  en: "Payments for paid services go to the attorney trust account (IOLTA) of Sorrentino Law Firm, PLLC. The Firm then pays DETENCIONDEFENSACOM, INC. its package fee. Families do not pay the Company directly.",
+  es: "Los pagos por servicios pagados van a la cuenta fiduciaria del abogado (IOLTA) de Sorrentino Law Firm, PLLC. Luego la Firma paga a DETENCIONDEFENSACOM, INC. su tarifa por paquete. Las familias no le pagan directamente a la Empresa.",
+  ht: "Peman pou sèvis ki peye yo ale nan kont fidisyè avoka a (IOLTA) nan Sorrentino Law Firm, PLLC. Apre sa, Kabinè a peye DETENCIONDEFENSACOM, INC. frè pakè li a. Fanmi yo pa peye Konpayi an dirèkteman.",
+};
+
+/** The Company holds no real estate, mortgage or NMLS license. */
+export const LICENSE_NOTICE: Record<DiscLang, string> = {
+  en: "Real estate, business-sale and loan services are provided through independent licensed partners. DETENCIONDEFENSACOM, INC. is not a licensed real estate broker, mortgage broker or lender.",
+  es: "Los servicios de bienes raíces, venta de negocios y préstamos se ofrecen a través de socios independientes con licencia. DETENCIONDEFENSACOM, INC. no es un corredor de bienes raíces, corredor hipotecario ni prestamista con licencia.",
+  ht: "Sèvis byen imobilye, vant biznis ak prè yo fèt atravè patnè endepandan ki gen lisans. DETENCIONDEFENSACOM, INC. pa yon koutye byen imobilye, koutye ipotèk ni pretè ki gen lisans.",
 };

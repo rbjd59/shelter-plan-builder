@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { FIRM, COMPANY } from "@/lib/firm-info";
 import { useLang } from "@/context/LanguageContext";
-import { PRIVILEGE_NOTICE, PRIVILEGE_SCOPE, OPERATING_NOTICE, HOME_TRUST_AD_NOTICE, type DiscLang } from "@/lib/operating-disclosure";
+import { PRIVILEGE_NOTICE, PRIVILEGE_SCOPE, OPERATING_NOTICE, HOME_TRUST_AD_NOTICE, TRADE_NAME_NOTICE, PAYMENT_FLOW_NOTICE, LICENSE_NOTICE, type DiscLang } from "@/lib/operating-disclosure";
 import StaffAccessTile from "@/components/StaffAccessPinBox";
 
 /**
@@ -37,7 +37,7 @@ export function LegalDisclaimerFooter() {
             {t.companyHeading}
           </strong>
           <span>
-            {COMPANY.legalName} ({COMPANY.state}). {t.notALawFirm}
+            {t.companyLegal} {TRADE_NAME_NOTICE[lang]} {COMPANY.address} · {COMPANY.phoneDisplay}. {t.notALawFirm}
           </span>
         </div>
 
@@ -61,6 +61,10 @@ export function LegalDisclaimerFooter() {
         </p>
 
         <p style={{ margin: 0, color: "#a1a1aa", fontSize: 11 }}>{t.adNotice}</p>
+
+        <p style={{ margin: 0, color: "#a1a1aa", fontSize: 11 }}>
+          {PAYMENT_FLOW_NOTICE[lang]} {LICENSE_NOTICE[lang]}
+        </p>
 
         <p style={{ margin: 0, fontStyle: "italic", color: "#a1a1aa" }}>
           {t.advertisingNotice}
@@ -110,6 +114,7 @@ export function LegalDisclaimerFooter() {
 const COPY = {
   en: {
     companyHeading: "SaaS Platform Owner & Technology/Data Provider",
+    companyLegal: `${COMPANY.legalName}, a Delaware corporation.`,
     notALawFirm: OPERATING_NOTICE.en,
     firmHeading: "Operator & Provider of All Legal Services",
     legalServicesBy: "Legal services are provided by",
@@ -128,6 +133,7 @@ const COPY = {
   },
   es: {
     companyHeading: "Propietario de la plataforma SaaS y proveedor de tecnología y datos",
+    companyLegal: `${COMPANY.legalName}, una corporación de Delaware.`,
     notALawFirm: OPERATING_NOTICE.es,
     firmHeading: "Operador y Proveedor de Todos los Servicios Legales",
     legalServicesBy: "Los servicios legales son prestados por",
@@ -146,6 +152,7 @@ const COPY = {
   },
   ht: {
     companyHeading: "Pwopriyetè platfòm SaaS ak founisè teknoloji ak done",
+    companyLegal: `${COMPANY.legalName}, yon kòporasyon Delaware.`,
     notALawFirm: OPERATING_NOTICE.ht,
     firmHeading: "Operatè ak Founisè Tout Sèvis Legal",
     legalServicesBy: "Sèvis legal yo bay pa",

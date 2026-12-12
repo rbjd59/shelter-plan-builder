@@ -1,4 +1,5 @@
 import type { Lang } from "@/context/LanguageContext";
+import { PAYMENT_FLOW_NOTICE } from "@/lib/operating-disclosure";
 
 export const TRADES: Record<Lang, string[]> = {
   en: ["Air conditioning / HVAC", "Landscaping", "Painting", "Cleaning", "Pressure washing", "Plumbing", "Lawn care", "Tree care", "Commercial cleaning", "Window cleaning", "Electrical work", "Pool service", "Junk removal", "Remodeling", "Construction", "Roofing", "Pest control", "Handyman"],
@@ -101,8 +102,8 @@ export const BUSINESS_SITE_COPY: Record<Lang, BusinessSiteCopy> = {
     monthlyPrice: "$199", monthlyLabel: "per month to start", included: ["Simple training and document help", "Help setting up the company and its records", "Customer, job, invoice, and receipt tools", "Help preparing the business to run or sell"],
     trustTitle: "$899 trust — pay monthly", trustBody: "The trust can be paid over time. If you have a home trust, the attorney checks whether the business can go in that same trust. Florida company filing costs and the registered agent’s fee are separate.",
     directorTitle: "$50 per month for a local director", directorBody: "If your setup needs a local director, this service is $50 per month. The registered agent is a separate third-party cost.",
-    brokerTitle: "10% if a broker sells the business", brokerBody: "You must sign a separate broker agreement before the business is listed. If it sells, the commission is 10% of the sale price. The agreement explains who provides broker services and when payment is due.",
-    costsNote: "No sale or business value is guaranteed. You do not have to buy a trust, company setup, director, or broker service to use the free tools.",
+    brokerTitle: "If the business is sold", brokerBody: "Business-sale services are provided through independent licensed partners. You sign a separate agreement with the partner before the business is listed. That agreement explains the partner’s services and fees. DETENCIONDEFENSACOM, INC. is not a licensed real estate broker, mortgage broker or lender.",
+    costsNote: "No sale or business value is guaranteed. You do not have to buy a trust, company setup, director, or broker service to use the free tools. " + PAYMENT_FLOW_NOTICE.en,
     helpTitle: "Talk to a real person now.", helpBody: "Tell us what work you do and what you want to happen to your business. We speak English, Spanish, and Haitian Creole.",
     text: "Text (305) 337-7713", ai: "Ask the AI helper", disclosureTitle: "Important information",
     disclosures: [
@@ -144,8 +145,8 @@ export const BUSINESS_SITE_COPY: Record<Lang, BusinessSiteCopy> = {
     monthlyPrice: "$199", monthlyLabel: "al mes para empezar", included: ["Capacitación fácil y ayuda con documentos", "Ayuda para formar la compañía y llevar registros", "Herramientas de clientes, trabajos, facturas y recibos", "Ayuda para preparar el negocio para operar o vender"],
     trustTitle: "Fideicomiso de $899 — pague por mes", trustBody: "El fideicomiso se puede pagar poco a poco. Si tiene uno para su casa, el abogado revisa si el negocio puede entrar en el mismo. Los costos del estado y del agente registrado se pagan por separado.",
     directorTitle: "$50 al mes por un director local", directorBody: "Si su negocio necesita un director local, este servicio cuesta $50 al mes. El agente registrado es un costo aparte de otra compañía.",
-    brokerTitle: "10% si un corredor vende el negocio", brokerBody: "Debe firmar un acuerdo de corredor antes de poner el negocio a la venta. Si se vende, la comisión es 10% del precio de venta. El acuerdo explica quién da el servicio y cuándo se paga.",
-    costsNote: "No garantizamos una venta ni un valor. No tiene que comprar un fideicomiso, una compañía, un director o un corredor para usar las herramientas gratis.",
+    brokerTitle: "Si el negocio se vende", brokerBody: "Los servicios de venta de negocios se ofrecen a través de socios independientes con licencia. Usted firma un acuerdo aparte con el socio antes de poner el negocio a la venta. Ese acuerdo explica los servicios y los cargos del socio. DETENCIONDEFENSACOM, INC. no es un corredor de bienes raíces, corredor hipotecario ni prestamista con licencia.",
+    costsNote: "No garantizamos una venta ni un valor. No tiene que comprar un fideicomiso, una compañía, un director o un corredor para usar las herramientas gratis. " + PAYMENT_FLOW_NOTICE.es,
     helpTitle: "Hable con una persona ahora.", helpBody: "Díganos qué trabajo hace y qué quiere que pase con su negocio. Hablamos inglés, español y criollo haitiano.",
     text: "Texto al (305) 337-7713", ai: "Pregunte al ayudante AI", disclosureTitle: "Información importante",
     disclosures: [
@@ -187,8 +188,8 @@ export const BUSINESS_SITE_COPY: Record<Lang, BusinessSiteCopy> = {
     monthlyPrice: "$199", monthlyLabel: "pa mwa pou kòmanse", included: ["Fòmasyon senp ak èd ak papye", "Èd pou fòme konpani an epi kenbe rejis", "Zouti pou kliyan, travay, fakti ak resi", "Èd pou prepare biznis la pou mache oswa pou vann"],
     trustTitle: "Fidisi $899 — peye pa mwa", trustBody: "Ou ka peye fidisi a ti kras pa ti kras. Si ou gen yon fidisi pou kay ou, avoka a tcheke si biznis la ka antre nan menm fidisi a. Frè eta a ak frè ajan anrejistre a se apa.",
     directorTitle: "$50 pa mwa pou yon direktè lokal", directorBody: "Si biznis ou bezwen yon direktè lokal, sèvis sa a koute $50 pa mwa. Ajan anrejistre a se yon lòt frè yon twazyèm konpani.",
-    brokerTitle: "10% si yon koutye vann biznis la", brokerBody: "Ou dwe siyen yon kontra koutye apa anvan yo mete biznis la pou vann. Si li vann, komisyon an se 10% pri vant la. Kontra a di ki moun ki bay sèvis koutye a ak ki lè pou peye.",
-    costsNote: "Nou pa garanti vant oswa valè biznis la. Ou pa oblije achte fidisi, konpani, direktè oswa sèvis koutye pou sèvi ak zouti gratis yo.",
+    brokerTitle: "Si biznis la vann", brokerBody: "Sèvis vant biznis yo fèt atravè patnè endepandan ki gen lisans. Ou siyen yon kontra apa ak patnè a anvan yo mete biznis la pou vann. Kontra sa a eksplike sèvis ak frè patnè a. DETENCIONDEFENSACOM, INC. pa yon koutye byen imobilye, koutye ipotèk ni pretè ki gen lisans.",
+    costsNote: "Nou pa garanti vant oswa valè biznis la. Ou pa oblije achte fidisi, konpani, direktè oswa sèvis koutye pou sèvi ak zouti gratis yo. " + PAYMENT_FLOW_NOTICE.ht,
     helpTitle: "Pale ak yon moun kounye a.", helpBody: "Di nou ki travay ou fè ak sa ou vle ki rive biznis ou. Nou pale angle, panyòl ak kreyòl ayisyen.",
     text: "Voye mesaj nan (305) 337-7713", ai: "Poze èd AI a yon kesyon", disclosureTitle: "Enfòmasyon enpòtan",
     disclosures: [
