@@ -20,7 +20,8 @@ vi.mock("@tanstack/react-start", () => ({
 import { deleteClergyDelivery, loadClergyPortal, replyToClergyQuestion, saveClergyDelivery, saveClergyProfile, submitClergyQuestion } from "./clergy-portal.functions";
 
 function query(table: string) {
-  const result = () => ({ data: table === "user_roles" ? mock.roles : [], error: null });
+  // The roles table is admin-only: a direct read returns nothing for staff and firm accounts.
+  const result = () => ({ data: table === "user_roles" && mock.roles.some(r => r.role === "admin") ? mock.roles : [], error: null });
   const chain = {
     select: () => chain,
     eq: (key: string, value: unknown) => { mock.filters.push([key, value]); return chain; },
@@ -34,7 +35,8 @@ function query(table: string) {
   };
   return chain;
 }
-const context = { userId: "owner-123", supabase: { from: query } };
+const rpc = (_fn: string, args: { _role: string }) => Promise.resolve({ data: mock.roles.some(r => r.role === args._role), error: null });
+const context = { userId: "owner-123", supabase: { from: query, rpc } };
 const id = "cf7b1363-eddb-4c56-bdc4-c389bb604269";
 const call = (fn: unknown, data?: unknown, auth = true) => (fn as (args: unknown) => Promise<unknown>)({ data, ...(auth ? { context } : {}) });
 beforeEach(() => { mock.roles = []; mock.filters = []; mock.writes = []; });

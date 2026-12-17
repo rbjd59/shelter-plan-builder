@@ -2,12 +2,22 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { clergyIdSchema, clergyProfileSchema, clergyQuestionSchema, clergyReplySchema, saveDeliverySchema } from "./clergy-portal";
 
+type RoleCheck = { data: boolean | null; error: unknown };
+type RoleContext = { userId: string; supabase: { rpc: (fn: "has_role", args: { _user_id: string; _role: "admin" | "staff" | "firm" }) => PromiseLike<RoleCheck> } };
+
+// The roles table is readable by admins only, so staff and firm accounts are
+// recognised through the has_role database function. Returns null on failure.
+async function hasTeamRole(context: RoleContext): Promise<boolean | null> {
+  const checks = await Promise.all((["admin", "staff", "firm"] as const).map(role => context.supabase.rpc("has_role", { _user_id: context.userId, _role: role })));
+  if (checks.some(c => c.data === true)) return true;
+  return checks.some(c => c.error) ? null : false;
+}
+
 export const loadClergyPortal = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { data: roles, error: roleError } = await context.supabase.from("user_roles").select("role").eq("user_id", context.userId);
-    if (roleError) throw new Error("Could not check portal access.");
-    const isStaff = (roles ?? []).some(r => ["admin", "staff", "firm"].includes(r.role));
+    const isStaff = await hasTeamRole(context);
+    if (isStaff === null) throw new Error("Could not check portal access.");
     const [deliveries, questions, profile] = await Promise.all([
       context.supabase.from("clergy_parish_deliveries").select("id,user_id,parish_name,city,language,status,received_on,created_at").order("created_at", { ascending: false }),
       context.supabase.from("clergy_questions").select("id,user_id,language,question,reply,replied_at,created_at").order("created_at", { ascending: false }),
@@ -59,8 +69,7 @@ export const replyToClergyQuestion = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => clergyReplySchema.parse(input))
   .handler(async ({ data, context }) => {
-    const { data: roles, error } = await context.supabase.from("user_roles").select("role").eq("user_id", context.userId);
-    if (error || !(roles ?? []).some(r => ["admin", "staff", "firm"].includes(r.role))) throw new Error("Not authorized.");
+    if ((await hasTeamRole(context)) !== true) throw new Error("Not authorized.");
     const result = await context.supabase.from("clergy_questions").update({ reply: data.reply, replied_by: context.userId, replied_at: new Date().toISOString() }).eq("id", data.id).select("id").single();
     if (result.error) throw new Error("Could not save reply.");
     return result.data;
